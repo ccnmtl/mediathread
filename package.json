@@ -39,7 +39,7 @@
     "@testing-library/react": "^16.0.0",
     "babel-jest": "^30.5.2",
     "babel-loader": "^10.1.1",
-    "cypress": "~16.3.0",
+    "cypress": "~16.4.0",
     "eslint": "~10.15.0",
     "eslint-plugin-cypress": "^7.0.4",
     "@eslint-react/eslint-plugin": "^5.28.8",

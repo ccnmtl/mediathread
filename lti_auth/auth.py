@@ -2,7 +2,7 @@ from hashlib import sha1
 
 from django.contrib.auth.models import User
 from django.utils.encoding import smart_bytes
-from nameparser import HumanName
+import nameparser
 from pylti.common import LTIException
 
 
@@ -14,9 +14,9 @@ class LTIBackend(object):
         user.set_unusable_password()
         user.email = lti.user_email()
 
-        name = HumanName(lti.user_fullname())
-        user.first_name = name.first[:30]
-        user.last_name = name.last[:30]
+        name = nameparser.parse(lti.user_fullname())
+        user.first_name = name.given[:30]
+        user.last_name = name.family[:30]
 
         user.save()
         return user

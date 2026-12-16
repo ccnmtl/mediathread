@@ -523,7 +523,7 @@ class AssetDetailClass extends React.Component {
 
         if (typeof time === 'number') {
             this.setState({selectionStartTime: time});
-        } else if (time.then) {
+        } else if (time && time.then) {
             const me = this;
             time.then(function(t) {
                 me.setState({selectionStartTime: t});
@@ -538,7 +538,7 @@ class AssetDetailClass extends React.Component {
 
         if (typeof time === 'number') {
             this.setState({selectionEndTime: time});
-        } else if (time.then) {
+        } else if (time && time.then) {
             const me = this;
             time.then(function(t) {
                 me.setState({selectionEndTime: t});
@@ -620,7 +620,9 @@ class AssetDetailClass extends React.Component {
             this.selectionLayer = newLayer;
         } else if (this.type === 'video') {
             const player = this.playerRef.current;
-            player.currentTime = a.range1;
+            if (player) {
+                player.currentTime = a.range1;
+            }
             this.setState({
                 selectionStartTime: a.range1,
                 selectionEndTime: a.range2
@@ -674,7 +676,9 @@ class AssetDetailClass extends React.Component {
         const internalPlayer = this.playerRef.current;
         const currentTime = getPlayerTime(internalPlayer);
         if (Math.round(currentTime) !== Math.round(this.state.selectionStartTime)) {
-            this.playerRef.current.currentTime = this.state.selectionStartTime;
+            if (internalPlayer) {
+                internalPlayer.currentTime = this.state.selectionStartTime;
+            }
         }
 
         if (internalPlayer && internalPlayer.playVideo) {
@@ -927,12 +931,14 @@ class AssetDetailClass extends React.Component {
 
             // TODO: enable when ready
             // eslint-disable-next-line no-constant-condition, no-constant-binary-expression
-            if (false && this.asset.isPanopto()) {
+            if (this.asset.isPanopto()) {
                 // Use PanoptoPlayer component instead of ReactPlayer
                 playerEl = (
                     <PanoptoPlayer
                         serverName={window.PANOPTO_SERVER}
                         sessionId={vidUrl}
+                        ref={this.playerRef}
+                        onProgress={this.onPlayerProgress.bind(this)}
                     />
                 );
             } else {

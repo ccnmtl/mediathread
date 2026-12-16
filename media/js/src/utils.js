@@ -379,6 +379,9 @@ const handleBrokenImage = function(assetType) {
  */
 const getPlayerTime = function(internalPlayer) {
     const player = internalPlayer;
+    if (!player) {
+        return null;
+    }
     if (player.getCurrentTime && typeof player.getCurrentTime === 'function') {
         return player.getCurrentTime();
     } else if (!isNaN(player.currentTime)) {

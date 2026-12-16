@@ -931,7 +931,7 @@ class AssetDetailClass extends React.Component {
 
             // TODO: enable when ready
             // eslint-disable-next-line no-constant-condition, no-constant-binary-expression
-            if (this.asset.isPanopto()) {
+            if (false && this.asset.isPanopto()) {
                 // Use PanoptoPlayer component instead of ReactPlayer
                 playerEl = (
                     <PanoptoPlayer

@@ -2,6 +2,7 @@ from django.conf import settings
 from django.core.cache import cache
 import hashlib
 import requests
+from panopto.session import PanoptoSessionManager
 import time
 
 
@@ -64,8 +65,26 @@ def sligen_streaming_processor(url, label=None, request=None):  # noqa: C901
 
         return fpx_url
     elif label == 'mp4_panopto':
+        # TODO: when ready, simply return the panopto_id here, to let
+        # the user's client handle the panopto connection.
         panopto_id = url
-        return panopto_id
+        panopto_url = cache.get(panopto_id)
+        if panopto_url:
+            return panopto_url
+
+        session_mgr = PanoptoSessionManager(
+            getattr(settings, 'PANOPTO_SERVER', None),
+            getattr(settings, 'PANOPTO_API_USER', None),
+            instance_name=getattr(settings, 'PANOPTO_INSTANCE_NAME', None),
+            password=getattr(settings, 'PANOPTO_API_PASSWORD', None),
+            cache_dir=getattr(settings, 'ZEEP_CACHE_DIR', None))
+        panopto_url = session_mgr.get_session_url(panopto_id)
+
+        if panopto_url:
+            # cache forever
+            cache.set(panopto_id, panopto_url, timeout=None)
+
+        return panopto_url
     elif url.startswith('https://cdn.jwplayer.com/'):
         jw_url = cache.get(url)
         if jw_url is not None:

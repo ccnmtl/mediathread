@@ -65,9 +65,10 @@ def sligen_streaming_processor(url, label=None, request=None):  # noqa: C901
 
         return fpx_url
     elif label == 'mp4_panopto':
-        # TODO: when ready, simply return the panopto_id here, to let
-        # the user's client handle the panopto connection.
         panopto_id = url
+        if request and request.user.username == 'njn2118':
+            return panopto_id
+
         panopto_url = cache.get(panopto_id)
         if panopto_url:
             return panopto_url
